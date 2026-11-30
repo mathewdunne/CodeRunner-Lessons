@@ -117,6 +117,9 @@ three times. Remove the comma from the very last one.
 > 2. In the list on the left, open `AdvantageKit`, then `RealOutputs`, then `Drive`.
 > 3. Drag `Pose` from the list and drop it on the **Poses** section. A robot shows up on the
 >    field.
+>
+>    ![The 2D Field tab, with Drive/Pose in the Poses section and the robot at (2, 2)](images/fieldPose.png)
+>
 > 4. Click **Enable**. The robot should drive a 2-meter square, one side every half second,
 >    and end back at `(2, 2)` facing the same way it started.
 >
