@@ -97,9 +97,12 @@ autoChooser.addDefaultOption(
 - `Commands.waitSeconds(0.5)` is a command that just waits half a second. Without it, the
   whole square would take less than a fifth of a second, and you'd never see it move.
 - The three lines inside `sequence(...)` are one side of the square: drive, turn, wait.
+- `drive` is the `Drive` subsystem, made near the top of `RobotContainer`. Each command needs
+  to know which subsystem it moves.
 
-Replace the `TODO` with three more sides, so the robot drives all the way around. Copy the
-three lines of side 1 and paste them three times.
+Replace the `TODO` with three more sides, so the robot drives all the way around. First add
+a comma after `Commands.waitSeconds(0.5)`. Then copy the three lines of side 1 and paste them
+three times. Remove the comma from the very last one.
 
 > **Common mistake:** missing commas. Every command inside `sequence(...)` needs a comma after
 > it, except the very last one. If one is missing, Java stops with an error like
@@ -131,7 +134,8 @@ Button bindings go inside `configureButtonBindings()`. There's already one there
 controller.b().onTrue(Commands.runOnce(drive::resetPose, drive));
 ```
 
-- `controller.b()` is the B button.
+- `controller` is the Xbox controller, made near the top of `RobotContainer`.
+  `controller.b()` is its B button.
 - `onTrue(...)` starts a command once, at the moment the button is pressed.
 - `Commands.runOnce(drive::resetPose, drive)` is a command that calls `resetPose()` on
   `drive`. That jumps the robot back to its starting spot at `(2, 2)`. Leave it as it is.
@@ -205,9 +209,10 @@ Your figure eight is two squares stacked on top of each other, like the 8 on a d
 From the starting spot, the robot drives a square turning **left** (the top half of the 8),
 then a square turning **right** (the bottom half).
 
-A command object can only be used once, so instead of building the square right in the
-button line, you'll write a **method** that builds a brand-new square every time you call
-it. Add this inside the `RobotContainer` class, right under the closing `}` of
+Writing out both squares in the button line would make one huge line. Instead, you'll put
+each square in its own **method**. A method also builds brand-new commands every time you
+call it, which matters because a command can only go inside one `sequence(...)`. Add this
+inside the `RobotContainer` class, right under the closing `}` of
 `configureButtonBindings()`:
 
 ```java
@@ -250,6 +255,10 @@ controller.a().onTrue(Commands.sequence(leftLoop(), rightLoop()));
 > Driver Station, press **L** to make sure the robot is at `(2, 2)`, then press **K** (the A
 > button). The robot should drive the top square, then the bottom square, and end back at
 > `(2, 2)` facing the same way it started.
+
+> **Think about it:** press **K**, then press **Z** while the 8 is still driving. What
+> happens? Every command needs `drive`, and only one command can use `drive` at a time. Why
+> might that be a good thing on a real robot?
 
 > **Think about it:** your auto square from step 1 is almost the same as `leftLoop()`. How
 > could you change the `addDefaultOption` line to use `leftLoop()` instead?
